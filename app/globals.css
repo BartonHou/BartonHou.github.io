@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+/* Design tokens. Light is the default, dark follows the system setting. */
+:root {
+  --paper: #0c1a1f;
+  --surface: #12262d;
+  --surface-2: #193139;
+  --ink: #d5e2e0;
+  --muted: #8aa3a4;
+  --rule: #25424a;
+  --accent: #e3a857;
+  --accent-soft: rgba(227, 168, 87, 0.12);
+  --ochre: #ffbd2e;
+  --night: #08141a;
+  --night-text: #eef5f3;
+  --night-muted: #8aa3a4;
+  --rain: #4f8fa3;
+  --model: #6cc4e8;
+  --obs: #e3a857;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-rule: var(--rule);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-ochre: var(--ochre);
+  --color-model: var(--model);
+  --color-night: var(--night);
+  --color-night-text: var(--night-text);
+  --color-night-muted: var(--night-muted);
+  --font-display: var(--font-bricolage), "Helvetica Neue", Arial, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, "SF Mono", Menlo, monospace;
+  --font-body: var(--font-inter), "Helvetica Neue", Arial, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  text-underline-offset: 3px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--obs);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: var(--accent);
+  color: #0c1a1f;
+}
+
+/* Accordion open and close, driven by Radix's measured height */
+@keyframes acc-down {
+  from { height: 0; opacity: 0; }
+  to { height: var(--radix-accordion-content-height); opacity: 1; }
+}
+@keyframes acc-up {
+  from { height: var(--radix-accordion-content-height); opacity: 1; }
+  to { height: 0; opacity: 0; }
+}
+.acc-content[data-state="open"] { animation: acc-down 0.28s ease; }
+.acc-content[data-state="closed"] { animation: acc-up 0.2s ease; }
+
+@keyframes pop-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.pop { animation: pop-in 0.35s ease both; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .acc-content[data-state] { animation: none; }
+  .pop { animation: none; }
+}
+
+@media print {
+  nav, .no-print { display: none !important; }
+}

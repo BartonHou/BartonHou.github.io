@@ -1,0 +1,141 @@
+
+  <h2>Research</h2>
+  <div class="entries">
+    <div class="project" id="p-soil" data-tags="LightGBM;Google Earth Engine;Time-Series Modeling;Remote Sensing">
+      <h3>Soil moisture data fusion and hybrid nowcasting</h3>
+      <p class="where">Sponsored research for Aperture Space, Inc.</p>
+      <p class="result">In a benchmark on 340 U.S. stations, my model’s median error was 0.0421 m³/m³. SMAP L4 v007 scored 0.0540 on the same observations, so my error was 22% lower. Both used the same de-biasing and station-held-out cross-validation.</p>
+      <details class="ask" open>
+        <summary>How it works</summary>
+        <figure class="viz" id="sm">
+          <div class="scene-wrap"><svg class="scene" viewBox="0 0 760 340" role="group" aria-label="Soil moisture scene. Click a part to learn what it adds to the model."><defs><marker id="ev" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 8L5 0L10 8z" fill="#B88A2C"/></marker><radialGradient id="fpR"><stop offset="0" stop-color="#0F6E75" stop-opacity=".75"/><stop offset="1" stop-color="#0F6E75" stop-opacity="0"/></radialGradient><radialGradient id="fpO"><stop offset="0" stop-color="#C79A3A" stop-opacity=".85"/><stop offset="1" stop-color="#C79A3A" stop-opacity="0"/></radialGradient></defs><rect x="0" y="0" width="760" height="206" fill="#E3EDF0"/><g class="hot" data-k="terrain" tabindex="0" role="button" aria-label="Terrain and land cover"><title>Terrain and land cover</title><path d="M0 210 C120 204 200 208 300 207 S480 210 560 207 S700 204 760 209 L760 340 L0 340 Z" fill="#A98A66"/><rect x="148" y="190" width="4" height="18" fill="#5B4630"/><circle cx="150" cy="183" r="14" fill="#5E8A5A"/><rect x="191" y="197" width="3" height="11" fill="#5B4630"/><circle cx="192.5" cy="192" r="9" fill="#6E9A5B"/><line x1="398" y1="208" x2="398" y2="191" stroke="#3F7A3C" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="393" cy="196" rx="5.5" ry="2.6" transform="rotate(-35 393 196)" fill="#4E8A4A"/><ellipse cx="403" cy="192" rx="5.5" ry="2.6" transform="rotate(35 403 192)" fill="#5E9A58"/><ellipse cx="394" cy="202" rx="4.5" ry="2.2" transform="rotate(-30 394 202)" fill="#5E9A58"/><line x1="412" y1="208" x2="412" y2="191" stroke="#3F7A3C" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="407" cy="196" rx="5.5" ry="2.6" transform="rotate(-35 407 196)" fill="#4E8A4A"/><ellipse cx="417" cy="192" rx="5.5" ry="2.6" transform="rotate(35 417 192)" fill="#5E9A58"/><ellipse cx="408" cy="202" rx="4.5" ry="2.2" transform="rotate(-30 408 202)" fill="#5E9A58"/><line x1="426" y1="208" x2="426" y2="191" stroke="#3F7A3C" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="421" cy="196" rx="5.5" ry="2.6" transform="rotate(-35 421 196)" fill="#4E8A4A"/><ellipse cx="431" cy="192" rx="5.5" ry="2.6" transform="rotate(35 431 192)" fill="#5E9A58"/><ellipse cx="422" cy="202" rx="4.5" ry="2.2" transform="rotate(-30 422 202)" fill="#5E9A58"/><line x1="440" y1="208" x2="440" y2="191" stroke="#3F7A3C" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="435" cy="196" rx="5.5" ry="2.6" transform="rotate(-35 435 196)" fill="#4E8A4A"/><ellipse cx="445" cy="192" rx="5.5" ry="2.6" transform="rotate(35 445 192)" fill="#5E9A58"/><ellipse cx="436" cy="202" rx="4.5" ry="2.2" transform="rotate(-30 436 202)" fill="#5E9A58"/><line x1="468" y1="208" x2="468" y2="191" stroke="#3F7A3C" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="463" cy="196" rx="5.5" ry="2.6" transform="rotate(-35 463 196)" fill="#4E8A4A"/><ellipse cx="473" cy="192" rx="5.5" ry="2.6" transform="rotate(35 473 192)" fill="#5E9A58"/><ellipse cx="464" cy="202" rx="4.5" ry="2.2" transform="rotate(-30 464 202)" fill="#5E9A58"/><line x1="482" y1="208" x2="482" y2="191" stroke="#3F7A3C" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="477" cy="196" rx="5.5" ry="2.6" transform="rotate(-35 477 196)" fill="#4E8A4A"/><ellipse cx="487" cy="192" rx="5.5" ry="2.6" transform="rotate(35 487 192)" fill="#5E9A58"/><ellipse cx="478" cy="202" rx="4.5" ry="2.2" transform="rotate(-30 478 202)" fill="#5E9A58"/><line x1="496" y1="208" x2="496" y2="191" stroke="#3F7A3C" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="491" cy="196" rx="5.5" ry="2.6" transform="rotate(-35 491 196)" fill="#4E8A4A"/><ellipse cx="501" cy="192" rx="5.5" ry="2.6" transform="rotate(35 501 192)" fill="#5E9A58"/><ellipse cx="492" cy="202" rx="4.5" ry="2.2" transform="rotate(-30 492 202)" fill="#5E9A58"/><line x1="510" y1="208" x2="510" y2="191" stroke="#3F7A3C" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="505" cy="196" rx="5.5" ry="2.6" transform="rotate(-35 505 196)" fill="#4E8A4A"/><ellipse cx="515" cy="192" rx="5.5" ry="2.6" transform="rotate(35 515 192)" fill="#5E9A58"/><ellipse cx="506" cy="202" rx="4.5" ry="2.2" transform="rotate(-30 506 202)" fill="#5E9A58"/><line x1="524" y1="208" x2="524" y2="191" stroke="#3F7A3C" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="519" cy="196" rx="5.5" ry="2.6" transform="rotate(-35 519 196)" fill="#4E8A4A"/><ellipse cx="529" cy="192" rx="5.5" ry="2.6" transform="rotate(35 529 192)" fill="#5E9A58"/><ellipse cx="520" cy="202" rx="4.5" ry="2.2" transform="rotate(-30 520 202)" fill="#5E9A58"/><line x1="552" y1="208" x2="552" y2="191" stroke="#3F7A3C" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="547" cy="196" rx="5.5" ry="2.6" transform="rotate(-35 547 196)" fill="#4E8A4A"/><ellipse cx="557" cy="192" rx="5.5" ry="2.6" transform="rotate(35 557 192)" fill="#5E9A58"/><ellipse cx="548" cy="202" rx="4.5" ry="2.2" transform="rotate(-30 548 202)" fill="#5E9A58"/><line x1="566" y1="208" x2="566" y2="191" stroke="#3F7A3C" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="561" cy="196" rx="5.5" ry="2.6" transform="rotate(-35 561 196)" fill="#4E8A4A"/><ellipse cx="571" cy="192" rx="5.5" ry="2.6" transform="rotate(35 571 192)" fill="#5E9A58"/><ellipse cx="562" cy="202" rx="4.5" ry="2.2" transform="rotate(-30 562 202)" fill="#5E9A58"/><text x="188" y="236" font-size="11" font-weight="600" fill="#2B1F12" text-anchor="middle" style="font-family:var(--display)">Terrain and land cover</text><text x="566" y="178" font-size="11.5" font-weight="700" fill="#2F5E2C" text-anchor="middle" style="font-family:var(--display)">Crops</text></g><g class="hot" data-k="soil" tabindex="0" role="button" aria-label="Soil properties"><title>Soil properties</title><rect x="0" y="252" width="760" height="88" fill="#8C6D4B"/><text x="640" y="312" font-size="11.5" font-weight="700" fill="#fff" text-anchor="middle" style="font-family:var(--display)">Soil properties</text></g><g class="hot" data-k="radar" tabindex="0" role="button" aria-label="Sentinel-1 radar satellite"><title>Sentinel-1 radar satellite</title><polygon points="90,68 36,207 144,207" fill="#0F6E75" fill-opacity=".2" stroke="#0F6E75" stroke-dasharray="4 4"/><ellipse cx="90" cy="208" rx="62" ry="9" fill="url(#fpR)"/><ellipse cx="90" cy="208" rx="54" ry="6" fill="none" stroke="#0F6E75" stroke-width="2"/><rect x="80" y="53" width="20" height="14" rx="2" fill="#fff" stroke="#16262F" stroke-width="1.2"/><rect x="56" y="56" width="22" height="8" fill="#0F6E75"/><rect x="102" y="56" width="22" height="8" fill="#0F6E75"/><text x="90" y="34" font-size="11.5" font-weight="700" fill="#0F6E75" text-anchor="middle" style="font-family:var(--display)">Sentinel-1 radar</text></g><g class="hot" data-k="optical" tabindex="0" role="button" aria-label="Sentinel-2 optical and MODIS satellites"><title>Sentinel-2 optical and MODIS satellites</title><polygon points="270,68 222,207 318,207" fill="#C79A3A" fill-opacity=".24" stroke="#C79A3A" stroke-dasharray="4 4"/><ellipse cx="270" cy="208" rx="56" ry="9" fill="url(#fpO)"/><ellipse cx="270" cy="208" rx="48" ry="6" fill="none" stroke="#B88A2C" stroke-width="2"/><rect x="260" y="53" width="20" height="14" rx="2" fill="#fff" stroke="#16262F" stroke-width="1.2"/><rect x="236" y="56" width="22" height="8" fill="#C79A3A"/><rect x="282" y="56" width="22" height="8" fill="#C79A3A"/><text x="270" y="27" font-size="11.5" font-weight="700" fill="#8A6414" text-anchor="middle" style="font-family:var(--display)">Sentinel-2 optical</text><text x="270" y="40" font-size="10.5" font-weight="600" fill="#8A6414" text-anchor="middle" style="font-family:var(--display)">+ MODIS temperature</text></g><g class="hot" data-k="rain" tabindex="0" role="button" aria-label="Rain"><title>Rain</title><ellipse cx="455" cy="224" rx="78" ry="14" fill="#6E5236" fill-opacity=".5"/><ellipse cx="455" cy="238" rx="60" ry="9" fill="#6E5236" fill-opacity=".35"/><circle cx="430" cy="68" r="16" fill="#fff" stroke="#9DB3B8"/><circle cx="452" cy="58" r="20" fill="#fff" stroke="#9DB3B8"/><circle cx="476" cy="68" r="16" fill="#fff" stroke="#9DB3B8"/><rect x="428" y="66" width="50" height="18" rx="9" fill="#fff"/><line x1="424" y1="94" x2="415" y2="200" stroke="#4F8FA3" stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round"/><line x1="442" y1="94" x2="433" y2="200" stroke="#4F8FA3" stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round"/><line x1="460" y1="94" x2="451" y2="200" stroke="#4F8FA3" stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round"/><line x1="478" y1="94" x2="469" y2="200" stroke="#4F8FA3" stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round"/><text x="452" y="30" font-size="11.5" font-weight="700" fill="#2F6B7C" text-anchor="middle" style="font-family:var(--display)">Rain</text></g><g class="hot" data-k="evap" tabindex="0" role="button" aria-label="Sun and evaporation"><title>Sun and evaporation</title><circle cx="655" cy="52" r="17" fill="#E9C46A"/><line x1="679.0" y1="52.0" x2="687.0" y2="52.0" stroke="#D9A93B" stroke-width="2.2" stroke-linecap="round"/><line x1="672.0" y1="69.0" x2="677.6" y2="74.6" stroke="#D9A93B" stroke-width="2.2" stroke-linecap="round"/><line x1="655.0" y1="76.0" x2="655.0" y2="84.0" stroke="#D9A93B" stroke-width="2.2" stroke-linecap="round"/><line x1="638.0" y1="69.0" x2="632.4" y2="74.6" stroke="#D9A93B" stroke-width="2.2" stroke-linecap="round"/><line x1="631.0" y1="52.0" x2="623.0" y2="52.0" stroke="#D9A93B" stroke-width="2.2" stroke-linecap="round"/><line x1="638.0" y1="35.0" x2="632.4" y2="29.4" stroke="#D9A93B" stroke-width="2.2" stroke-linecap="round"/><line x1="655.0" y1="28.0" x2="655.0" y2="20.0" stroke="#D9A93B" stroke-width="2.2" stroke-linecap="round"/><line x1="672.0" y1="35.0" x2="677.6" y2="29.4" stroke="#D9A93B" stroke-width="2.2" stroke-linecap="round"/><path d="M612 205 q9 -14 0 -26 t0 -26 t0 -26" fill="none" stroke="#B88A2C" stroke-width="2" marker-end="url(#ev)"/><path d="M654 205 q9 -14 0 -26 t0 -26 t0 -26" fill="none" stroke="#B88A2C" stroke-width="2" marker-end="url(#ev)"/><path d="M696 205 q9 -14 0 -26 t0 -26 t0 -26" fill="none" stroke="#B88A2C" stroke-width="2" marker-end="url(#ev)"/><text x="654" y="120" font-size="11.5" font-weight="700" fill="#8A6414" text-anchor="middle" style="font-family:var(--display)">Evaporation</text></g><g class="hot" data-k="sensor" tabindex="0" role="button" aria-label="Ground sensors"><title>Ground sensors</title><rect x="330" y="196" width="20" height="10" rx="2" fill="#16262F"/><line x1="340" y1="206" x2="340" y2="294" stroke="#16262F" stroke-width="3"/><circle cx="340" cy="230" r="5.5" fill="#E9C46A" stroke="#16262F" stroke-width="1.4"/><circle cx="340" cy="258" r="5.5" fill="#E9C46A" stroke="#16262F" stroke-width="1.4"/><circle cx="340" cy="286" r="5.5" fill="#E9C46A" stroke="#16262F" stroke-width="1.4"/><rect x="442" y="196" width="20" height="10" rx="2" fill="#16262F"/><line x1="452" y1="206" x2="452" y2="294" stroke="#16262F" stroke-width="3"/><circle cx="452" cy="230" r="5.5" fill="#E9C46A" stroke="#16262F" stroke-width="1.4"/><circle cx="452" cy="258" r="5.5" fill="#E9C46A" stroke="#16262F" stroke-width="1.4"/><circle cx="452" cy="286" r="5.5" fill="#E9C46A" stroke="#16262F" stroke-width="1.4"/><rect x="526" y="196" width="20" height="10" rx="2" fill="#16262F"/><line x1="536" y1="206" x2="536" y2="294" stroke="#16262F" stroke-width="3"/><circle cx="536" cy="230" r="5.5" fill="#E9C46A" stroke="#16262F" stroke-width="1.4"/><circle cx="536" cy="258" r="5.5" fill="#E9C46A" stroke="#16262F" stroke-width="1.4"/><circle cx="536" cy="286" r="5.5" fill="#E9C46A" stroke="#16262F" stroke-width="1.4"/><text x="356" y="266" font-size="11.5" font-weight="700" fill="#fff" text-anchor="start" style="font-family:var(--display)">Ground sensors</text></g></svg></div>
+          <p class="panel" id="sm-info" aria-live="polite"><b>Click any part of the picture</b> to see what it adds to the model.</p>
+          <div class="flow"><span class="lane">From the picture to a number</span><span class="n">Satellite images</span><span class="n">Rain and weather</span><span class="n">Soil, terrain, land cover</span><span class="a">→</span><span class="s"><span class="n key-n">Model</span><span class="a">→</span></span><span class="s"><span class="n">Soil moisture estimate</span><span class="a">→</span></span><span class="n">Checked against ground sensors</span></div>
+          <p class="note">A simple picture of the setup, not to scale.</p>
+        </figure>
+      </details>
+      <figure class="viz">
+        <p class="viz-sub">Against SMAP L4 v007, on the same observations</p>
+        <div class="bars">
+          <div class="bar us"><span class="lab">My model (PRISM-enhanced LightGBM)</span><span class="track"><i style="width:52.6%"></i></span><span class="val">0.0421</span></div>
+          <div class="bar other"><span class="lab">SMAP L4 v007 surface moisture</span><span class="track"><i style="width:67.5%"></i></span><span class="val">0.0540</span></div>
+        </div>
+        <figcaption><b>Shorter is better.</b> Median per-station ubRMSE in m³/m³, on 106,584 matched observations from 340 U.S. stations, with station-held-out cross-validation and identical de-biasing.</figcaption>
+      </figure>
+      <details class="ask">
+        <summary>How big is the error, compared with real sensors?</summary>
+        <figure class="viz">
+          <div class="bars">
+            <div class="bar "><span class="lab">That station’s own sensor, 7 days old</span><span class="track"><i style="width:41.1%"></i></span><span class="val">0.0329</span></div>
+            <div class="bar "><span class="lab">A real sensor 2 to 5 km away</span><span class="track"><i style="width:45.5%"></i></span><span class="val">0.0364</span></div>
+            <div class="bar us"><span class="lab">My model, with no sensor at the site</span><span class="track"><i style="width:52.6%"></i></span><span class="val">0.0421</span></div>
+            <div class="bar "><span class="lab">A real sensor 5 to 10 km away</span><span class="track"><i style="width:53.8%"></i></span><span class="val">0.0430</span></div>
+            <div class="bar "><span class="lab">Seasonal average for that day of the year</span><span class="track"><i style="width:70.4%"></i></span><span class="val">0.0563</span></div>
+            <div class="bar "><span class="lab">That station’s long-run average</span><span class="track"><i style="width:87.4%"></i></span><span class="val">0.0699</span></div>
+          </div>
+          <figcaption><b>My model lands next to a real sensor 5 to 10 km away.</b> Median error in m³/m³ on my station panel, scored the same way for every row. Shorter is better.</figcaption>
+        </figure>
+      </details>
+      <details class="ask">
+        <summary>What went into the dataset</summary>
+        <div class="viz explorer">
+        <div class="seg" role="tablist" aria-label="Data sources" data-tabs>
+          <button type="button" role="tab" id="ds-t1" aria-controls="ds-p1">Ground truth</button>
+          <button type="button" role="tab" id="ds-t2" aria-controls="ds-p2">Weather</button>
+          <button type="button" role="tab" id="ds-t3" aria-controls="ds-p3">Soil and terrain</button>
+          <button type="button" role="tab" id="ds-t4" aria-controls="ds-p4">Satellite</button>
+        </div>
+        <div class="panel" role="tabpanel" id="ds-p1" aria-labelledby="ds-t1"><b>3.06M station-days</b> of ground observations from <b>1,599 stations</b> in <b>56 networks</b> (ISMN). The baseline started with 120 Oklahoma Mesonet stations and scaled to 1,599 ISMN stations worldwide.</div>
+        <div class="panel" role="tabpanel" id="ds-p2" aria-labelledby="ds-t2" hidden>ERA5-Land and CHIRPS weather, plus IMERG and PRISM precipitation.</div>
+        <div class="panel" role="tabpanel" id="ds-p3" aria-labelledby="ds-t3" hidden>SoilGrids soil properties, SRTM terrain, and ESA WorldCover land cover.</div>
+        <div class="panel" role="tabpanel" id="ds-p4" aria-labelledby="ds-t4" hidden><b>1.44M Sentinel-1 radar acquisitions</b>, Sentinel-2 optical indices, and MODIS land-surface temperature.</div>
+      </div>
+      </details>
+      <details class="ask">
+        <summary>What the experiments showed</summary>
+        <figure class="viz">
+          <p class="viz-sub">What moved the score most</p>
+          <div class="bars"><div class="bar us"><span class="lab">Station’s own rain gauge, instead of ERA5 and CHIRPS rain</span><span class="track"><i style="width:87.5%"></i></span><span class="val">+0.0700</span></div><div class="bar "><span class="lab">Cleaning the labels</span><span class="track"><i style="width:83.8%"></i></span><span class="val">+0.0670</span></div><div class="bar "><span class="lab">Satellite’s own contribution</span><span class="track"><i style="width:40.0%"></i></span><span class="val">+0.0320</span></div><div class="bar "><span class="lab">Adding IMERG satellite rain</span><span class="track"><i style="width:23.2%"></i></span><span class="val">+0.0186</span></div><div class="bar "><span class="lab">48% more training data</span><span class="track"><i style="width:6.2%"></i></span><span class="val">+0.0050</span></div><div class="bar "><span class="lab">Station’s own air temperature, instead of ERA5</span><span class="track"><i style="width:1.5%"></i></span><span class="val">+0.0012</span></div></div>
+          <figcaption><b>The biggest gain came from better rainfall.</b> Change in within-station anomaly R², paired across shared seeds (higher is better). Swapping model rainfall for a station’s own rain gauge beat everything else, while the same swap for air temperature did almost nothing. A deployment site has no rain gauge, so this shows where to spend effort, not a method.</figcaption>
+        </figure>
+        <figure class="viz">
+          <p class="viz-sub">What I ruled out</p>
+          <ul class="ruled">
+            <li><b>Model architecture.</b> 87 configurations land within ±0.01, and a gradient-boosted tree beats my CNN by 0.0011.</li>
+            <li><b>Hyperparameter search.</b> The whole sweep spans 0.0018.</li>
+            <li><b>Cross-station methods.</b> Attention adds +0.0002, and graph neighbours hurt by 0.0126.</li>
+            <li><b>Sensor model or manufacturer.</b> It explains 0.0001 of the bias variance.</li>
+          </ul>
+          <figcaption>Each test had its decision rule written down before the run.</figcaption>
+        </figure>
+        <figure class="viz">
+          <p class="viz-sub">Against a published Sentinel-1 product</p>
+          <div class="bars">
+            <div class="bar us"><span class="lab">My model</span><span class="track"><i style="width:56.3%"></i></span><span class="val">0.045</span></div>
+            <div class="bar other"><span class="lab">Published Sentinel-1 product</span><span class="track"><i style="width:90%"></i><em style="left:90%;width:7.5%"></em></span><span class="val">0.072–0.078</span></div>
+          </div>
+          <figcaption><b>Shorter is better.</b> ubRMSE in m³/m³ on SCAN and USCRN stations, same networks and metric for both.</figcaption>
+        </figure>
+        <figure class="viz">
+          <p class="viz-sub">What mattered more than the model architecture</p>
+          <div class="bars">
+            <div class="bar us"><span class="lab">Cleaning the labels</span><span class="track"><i style="width:67%"></i></span><span class="val">+0.067 R²</span></div>
+            <div class="bar us"><span class="lab">Adding precipitation</span><span class="track"><i style="width:98%"></i></span><span class="val">+0.098 R²</span></div>
+          </div>
+          <figcaption><b>Across 87 model variants</b> (CNN, TCN, GRU, Transformer; multi-seed on H200 GPUs), these two changes outweighed every architecture change. Paired tests across shared seeds reversed several conclusions.</figcaption>
+        </figure>
+        <figure class="viz">
+          <p class="viz-sub">How much one radar image can tell you</p>
+          <div class="gauge" role="img" aria-label="A bar from 0 to 1. One Sentinel-1 observation reaches R squared of about 0.29 at most.">
+            <span class="on" style="width:29%">R² 0.29</span>
+            <span class="off">out of reach with one image</span>
+          </div>
+          <figcaption><b>A signal-to-noise variance ratio of 0.414 caps a single Sentinel-1 observation at R² ≈ 0.29.</b> The radar’s sensitivity to soil moisture is correct (13.1 dB per m³/m³); the radar ceiling is physical, not algorithmic.</figcaption>
+        </figure>
+      </details>
+      <details class="ask">
+        <summary>How I built it</summary>
+        <ul>
+          <li><b>Method.</b> A gradient-boosted model estimates today’s moisture, and temporal residual corrections adjust it. A 90-day weather and satellite CNN extension is in multi-seed evaluation.</li>
+          <li><b>Skill metric.</b> 1 − A/B compares model error (A) with a seasonal-average baseline (B) on the same observations. It shows what the model learns beyond the seasonal cycle.</li>
+          <li><b>Free inputs only.</b> The baseline is a free-data reference for a satellite-sensor startup: Sentinel-1, Sentinel-2, ERA5-Land, and CHIRPS through Google Earth Engine, with station-wise splits.</li>
+          <li><b>Careful joins.</b> Dates are corrected to local time, only past weather is used, and every satellite acquisition is kept.</li>
+        </ul>
+      </details>
+    </div>
+
+    <div class="project" id="p-chronos" data-tags="Time-Series Modeling">
+      <h3>Adaptive time-series tokenization and forecasting</h3>
+      <p class="where">Research in progress.</p>
+      <p class="result">Extends Chronos so its token boundaries adapt, guided by per-bucket error and uncertainty, while the vocabulary size stays fixed.</p>
+      <details class="ask">
+        <summary>See how the tokens adapt</summary>
+        <div class="viz" id="tok">
+          <div class="tokbar" id="tok-bar" role="img" aria-label="Eight forecast-value buckets with a bar showing the error in each. Pressing the button splits the highest-error bucket and merges two quiet neighbors."></div>
+          <div class="seg"><button type="button" id="tok-go" class="act">Adapt the tokens</button><button type="button" id="tok-reset">Reset</button></div>
+          <p class="panel" id="tok-text" aria-live="polite"></p>
+          <p class="note">An illustration with made-up error values. Bar height is the forecast error in each bucket.</p>
+        </div>
+      </details>
+      <details class="ask">
+        <summary>A conclusion I overturned</summary>
+        <figure class="viz">
+          <p class="viz-sub">PatchTST looked broken. It was my evaluation.</p>
+          <div class="bars"><div class="bar "><span class="lab">Channel 0 (hard)</span><span class="track"><i style="width:84.8%"></i></span><span class="val">0.763</span></div><div class="bar "><span class="lab">Channel 1</span><span class="track"><i style="width:20.3%"></i></span><span class="val">0.183</span></div><div class="bar "><span class="lab">Channel 2 (hard)</span><span class="track"><i style="width:90.4%"></i></span><span class="val">0.814</span></div><div class="bar "><span class="lab">Channel 3</span><span class="track"><i style="width:17.8%"></i></span><span class="val">0.160</span></div><div class="bar "><span class="lab">Channel 4</span><span class="track"><i style="width:40.0%"></i></span><span class="val">0.360</span></div><div class="bar "><span class="lab">Channel 5</span><span class="track"><i style="width:10.7%"></i></span><span class="val">0.096</span></div><div class="bar "><span class="lab">Channel 6</span><span class="track"><i style="width:3.2%"></i></span><span class="val">0.029</span></div><div class="bar us"><span class="lab">Average of all 7</span><span class="track"><i style="width:38.1%"></i></span><span class="val">0.343</span></div><div class="bar other"><span class="lab">Seasonal-naive baseline</span><span class="track"><i style="width:46.9%"></i></span><span class="val">0.422</span></div></div>
+          <figcaption><b>Shorter is better.</b> Normalized test MSE on ETTm1, horizon 96. Judged on channel 0 alone, PatchTST looked broken. Averaged over all 7 channels the way the paper does, 0.343 sits inside the paper’s 0.29 to 0.40 range and beats seasonal-naive. The earlier mistakes were one hard channel, only three test windows, a mismatch with the paper’s protocol, and no validation split.</figcaption>
+        </figure>
+        <figure class="viz">
+          <p class="viz-sub">Does mixing datasets hurt?</p>
+          <div class="bars"><div class="bar "><span class="lab">ETTm1, one dataset</span><span class="track"><i style="width:47.4%"></i></span><span class="val">0.3795</span></div><div class="bar us"><span class="lab">ETTm1, mixed with others</span><span class="track"><i style="width:47.6%"></i></span><span class="val">0.3811</span></div><div class="bar "><span class="lab">ETTh1, one dataset</span><span class="track"><i style="width:88.0%"></i></span><span class="val">0.7044</span></div><div class="bar us"><span class="lab">ETTh1, mixed with others</span><span class="track"><i style="width:76.9%"></i></span><span class="val">0.6155</span></div><div class="bar "><span class="lab">weather, one dataset</span><span class="track"><i style="width:24.4%"></i></span><span class="val">0.1956</span></div><div class="bar us"><span class="lab">weather, mixed with others</span><span class="track"><i style="width:25.9%"></i></span><span class="val">0.2076</span></div></div>
+          <figcaption><b>Not here.</b> With the corrected protocol, mixing did not hurt and helped ETTh1 by 0.089. My earlier finding that mixing “contaminates” the signal came from the flawed evaluation and did not hold up. This is 3 datasets and 1 seed, all similar high-frequency sensor data, so heavier mixing is still open.</figcaption>
+        </figure>
+      </details>
+      <details class="ask">
+        <summary>How I built it</summary>
+        <ul>
+          <li><b>Training.</b> Embeddings are remapped by token count and optimizer state is reset whenever boundaries change, including the shared input and output embeddings.</li>
+          <li><b>Evaluation.</b> Chronos and PatchTST run with held-out series tails and rolling-origin backtests, scored by MASE and WQL. Tests check vocabulary size, remapping, and that training and evaluation targets never overlap.</li>
+        </ul>
+      </details>
+    </div>
+  </div>
