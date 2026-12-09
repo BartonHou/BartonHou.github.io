@@ -20,6 +20,8 @@ const storms = [
 
 // Where the satellite is looking, in ground coordinates. The terrain reads this to light up its own surface.
 const scan = { x: 0, z: 0 };
+// Lowest point of the satellite model, so the beam can start below its body instead of inside it.
+const smapBottom = { y: -0.6 };
 const SCAN_R = 1.7;
 const SCAN_COLOR = new THREE.Color("#bff1ff");
 
@@ -200,8 +202,9 @@ function SmapModel() {
     const box = new THREE.Box3().setFromObject(c);
     const size = box.getSize(new THREE.Vector3());
     const center = box.getCenter(new THREE.Vector3());
-    const k = 4.6 / Math.max(size.x, size.y, size.z);
+    const k = 3.5 / Math.max(size.x, size.y, size.z);
     c.position.sub(center);
+    smapBottom.y = (box.min.y - center.y) * k;
     const g = new THREE.Group();
     g.add(c);
     g.scale.setScalar(k);
@@ -213,7 +216,12 @@ function SmapModel() {
 function Satellite() {
   const g = useRef<THREE.Group>(null!);
   const beamRef = useRef<THREE.Group>(null!);
-  const SAT_Y = 4.6;
+  const SAT_Y = 4.9;
+  const beam = [
+    { k: 1.0, o: 0.07 },
+    { k: 0.66, o: 0.07 },
+    { k: 0.32, o: 0.09 },
+  ];
   useFrame(({ clock }) => {
     const t = clock.getElapsedTime() * 0.2;
     const x = Math.sin(t) * 7.5;
@@ -222,22 +230,21 @@ function Satellite() {
     // Steady attitude: panels stay level, the satellite only bobs a little.
     g.current.position.set(x, y, z);
     g.current.rotation.set(0.18, 0.35, 0);
-    scan.x = x;
-    scan.z = z;
-    // The beam runs from the sensor to the exact point on the ground being scanned.
-    const ground = terrainY(x, z);
-    const len = y - 0.35 - ground;
-    beamRef.current.position.set(x, y - 0.35, z);
+    // The beam starts just below the satellite's lowest point and runs on past the ground.
+    // The terrain hides the part underneath, so the beam meets the surface along its real shape.
+    g.current.updateMatrixWorld();
+    const apex = g.current.localToWorld(new THREE.Vector3(0, smapBottom.y - 0.05, 0));
+    scan.x = apex.x;
+    scan.z = apex.z;
+    const toGround = Math.max(0.5, apex.y - terrainY(apex.x, apex.z));
+    const len = toGround + 1.6;
+    beamRef.current.position.copy(apex);
     beamRef.current.children.forEach((c, i) => {
       c.position.y = -len / 2;
-      c.scale.set(beam[i].k * SCAN_R, len, beam[i].k * SCAN_R);
+      const r = beam[i].k * SCAN_R * (len / toGround);
+      c.scale.set(r, len, r);
     });
   });
-  const beam = [
-    { k: 1.0, o: 0.07 },
-    { k: 0.66, o: 0.07 },
-    { k: 0.32, o: 0.09 },
-  ];
   return (
     <>
       <group ref={g} scale={1.1}>
