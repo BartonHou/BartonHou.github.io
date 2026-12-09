@@ -153,12 +153,12 @@ export default function ScrollStory() {
             ref={(el) => {
               refs.current[i] = el;
             }}
-            className={`flex min-h-screen flex-col justify-center transition-opacity duration-500 ${active === i ? "opacity-100" : "opacity-30"}`}
+            className={`flex flex-col justify-center transition-opacity duration-500 ${i === steps.length - 1 ? "min-h-[70vh]" : "min-h-screen"} ${active === i ? "opacity-100" : "opacity-30"}`}
           >
             <p className="font-mono text-sm text-accent">{s.kicker}</p>
-            <h1 className="font-display mt-3 text-5xl font-extrabold leading-[1.08] tracking-tight text-night-text">
+            <h2 className="font-display mt-3 text-5xl font-extrabold leading-[1.08] tracking-tight text-night-text">
               {s.title}
-            </h1>
+            </h2>
             <p className="mt-6 max-w-[44ch] text-lg leading-relaxed text-muted">{s.body}</p>
           </article>
         ))}
