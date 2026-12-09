@@ -22,6 +22,11 @@ const storms = [
 const scan = { x: 0, z: 0 };
 // Lowest point of the satellite model, so the beam can start below its body instead of inside it.
 const smapBottom = { y: -0.6 };
+// The dish turns at this rate (radians per second). The real one makes about 14 turns a minute.
+const SPIN = 1.5;
+// How far from straight below the satellite the beam lands, and the spinning dish parts, shared with the scene.
+const SWEEP_R = 2.6;
+const dishParts: THREE.Object3D[] = [];
 const SCAN_R = 1.7;
 const SCAN_COLOR = new THREE.Color("#bff1ff");
 
@@ -205,6 +210,10 @@ function SmapModel() {
     const k = 3.5 / Math.max(size.x, size.y, size.z);
     c.position.sub(center);
     smapBottom.y = (box.min.y - center.y) * k;
+    dishParts.length = 0;
+    c.traverse((o) => {
+      if (o.name.startsWith("antenna_")) dishParts.push(o);
+    });
     const g = new THREE.Group();
     g.add(c);
     g.scale.setScalar(k);
@@ -230,18 +239,24 @@ function Satellite() {
     // Steady attitude: panels stay level, the satellite only bobs a little.
     g.current.position.set(x, y, z);
     g.current.rotation.set(0.18, 0.35, 0);
-    // The beam starts just below the satellite's lowest point and runs on past the ground.
-    // The terrain hides the part underneath, so the beam meets the surface along its real shape.
+    // The dish spins; the beam leaves it at a slant and lands on a circle around the point below the satellite.
+    const phi = clock.getElapsedTime() * SPIN;
+    dishParts.forEach((o) => (o.rotation.y = phi));
     g.current.updateMatrixWorld();
     const apex = g.current.localToWorld(new THREE.Vector3(0, smapBottom.y - 0.05, 0));
-    scan.x = apex.x;
-    scan.z = apex.z;
-    const toGround = Math.max(0.5, apex.y - terrainY(apex.x, apex.z));
-    const len = toGround + 1.6;
+    const fx = apex.x + Math.cos(phi) * SWEEP_R;
+    const fz = apex.z + Math.sin(phi) * SWEEP_R;
+    const target = new THREE.Vector3(fx, terrainY(fx, fz), fz);
+    const dir = target.clone().sub(apex);
+    const d = dir.length();
+    scan.x = fx;
+    scan.z = fz;
     beamRef.current.position.copy(apex);
+    beamRef.current.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), dir.normalize());
+    const len = d + 1.6;
     beamRef.current.children.forEach((c, i) => {
       c.position.y = -len / 2;
-      const r = beam[i].k * SCAN_R * (len / toGround);
+      const r = beam[i].k * SCAN_R * (len / d);
       c.scale.set(r, len, r);
     });
   });
